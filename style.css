@@ -1,0 +1,278 @@
+:root {
+  --ink:        #191E28;
+  --paper:      #F0F1EC;
+  --paper-deep: #E4E7DE;
+  --rule:       #C7CBC0;
+  --muted:      #6B7168;
+  --accent:     #1F5F5B;
+  --accent-pale:#CADCD7;
+
+  --measure: 35rem;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Archivo", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  font-optical-sizing: auto;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.masthead-inner {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sitename {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sitename:hover { color: var(--accent); }
+
+.masthead-note {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- title block ---------- */
+
+main { padding: 0 1.5rem; }
+
+.text {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem 0 3rem;
+}
+
+.titleblock {
+  margin-bottom: 3rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 3px double var(--rule);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+.titleblock h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9vw, 3.9rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0.85rem 0 0;
+  line-height: 1.45;
+}
+
+.byline {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 1.4rem 0 0;
+}
+
+/* ---------- prose ---------- */
+
+.text p { margin: 0 0 1.35em; }
+
+.text > p:first-of-type::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+.text blockquote {
+  margin: 2rem 0;
+  padding: 1.1rem 1.4rem;
+  background: var(--paper-deep);
+  border-left: 2px solid var(--accent);
+  font-size: 0.97rem;
+  line-height: 1.62;
+}
+
+.text blockquote p { margin: 0; }
+
+/* speaker labels in interview extracts, wrapped by site.js */
+.speaker {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* page citations, wrapped by site.js */
+.cite {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* the closing byline, italic in Markdown */
+.text > p:last-child em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- entity links: the annotation layer ---------- */
+
+.text a[href*="viaf.org"],
+.text a[href*="wikidata.org"] {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-pale), var(--accent-pale));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.35em;
+  padding-bottom: 0.05em;
+  transition: background-size 0.15s ease, color 0.15s ease;
+}
+
+.text a[href*="viaf.org"]:hover,
+.text a[href*="wikidata.org"]:hover,
+.text a[href*="viaf.org"]:focus-visible,
+.text a[href*="wikidata.org"]:focus-visible {
+  background-size: 100% 100%;
+  color: var(--accent);
+}
+
+.text a { color: var(--accent); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* ---------- entity index ---------- */
+
+.index {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.index h2 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.index-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0 0 2rem;
+}
+
+.index-cols {
+  columns: 3 14rem;
+  column-gap: 2.5rem;
+}
+
+.entity {
+  break-inside: avoid;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.entity a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-pale);
+}
+
+.entity a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.entity .src {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem;
+}
+
+.colophon p {
+  max-width: 62rem;
+  margin: 0 auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.colophon a { color: var(--muted); }
+
+@media (max-width: 34rem) {
+  body { font-size: 1rem; }
+  .text { padding-top: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

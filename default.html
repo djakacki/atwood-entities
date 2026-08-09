@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} &middot; {{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="sitename" href="{{ site.baseurl }}/">{{ site.title }}</a>
+    <span class="masthead-note">Annotated edition</span>
+  </div>
+</header>
+
+<main>
+  <article class="text" id="text">
+    <div class="titleblock">
+      <p class="eyebrow">Front matter</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+      {% if page.author %}<p class="byline">{{ page.author }}{% if page.date_written %} &middot; {{ page.date_written }}{% endif %}</p>{% endif %}
+    </div>
+
+    {{ content }}
+  </article>
+
+  <section class="index" id="entity-index" hidden>
+    <h2>Named entities in this text</h2>
+    <p class="index-note">Every person and title below is tagged in the source encoding and linked to an authority record.</p>
+    <div class="index-cols" id="entity-index-list"></div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>Encoded in TEI with <a href="https://leaf-writer.leaf-vre.org">LEAF-Writer</a>; entities linked to <a href="https://viaf.org">VIAF</a> and <a href="https://www.wikidata.org">Wikidata</a>.</p>
+</footer>
+
+<script src="{{ site.baseurl }}/assets/site.js"></script>
+</body>
+</html>
