@@ -60,7 +60,7 @@
     return (parts.length > 1 ? parts[parts.length - 1] + " " + parts[0] : label).toLowerCase();
   }
 
-  var entries = Array.prototype.slice.call(seen.values()).sort(function (x, y) {
+  var entries = Array.from(seen.values()).sort(function (x, y) {
     return sortKey(x.label).localeCompare(sortKey(y.label));
   });
 
