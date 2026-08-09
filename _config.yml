@@ -4,7 +4,7 @@ description: "An annotated edition of Margaret Atwood's 1988 introduction to the
 
 # Leave baseurl as "" for a user site (username.github.io).
 # For a project site, set it to "/REPO-NAME" — e.g. "/atwood-intro"
-baseurl: ""
+baseurl: "/atwood-entities"
 
 # Markdown engine used by GitHub Pages
 markdown: kramdown
