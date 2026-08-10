@@ -53,7 +53,8 @@
     a.setAttribute("title", "Authority record: " + href);
   });
 
-  if (!seen.size) return;
+  var list = document.getElementById("entity-index-list");
+  if (!seen.size || !list) return;
 
   function sortKey(label) {
     var parts = label.replace(/^(The|A|An)\s+/i, "").split(/\s+/);
@@ -64,7 +65,6 @@
     return sortKey(x.label).localeCompare(sortKey(y.label));
   });
 
-  var list = document.getElementById("entity-index-list");
   entries.forEach(function (e) {
     var source = e.href.indexOf("viaf.org") > -1 ? "VIAF" : "Wikidata";
     var id = e.href.split("/").pop();
